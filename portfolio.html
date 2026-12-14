@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gulamrasul Momin – AI/ML Developer</title>
+<meta name="claude:search" content="Single-page portfolio for Gulamrasul Momin, an AI/ML intern and developer. Dark chocolate-brown slider-style site with an animated neural-network orb, about, skills, projects, experience and contact sections. Similar to a dark bakery landing page with a full-width slider.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0605;--bg2:#2a1710;--card:#1a0f0b;--gold:#c8935c;--cream:#f0e2d0;--mute:#b9a493;--line:rgba(200,147,92,.25);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--cream);font:300 14px/1.8 Poppins,system-ui,sans-serif;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 70% at 28% 52%,rgba(120,70,40,.38),transparent 70%),radial-gradient(ellipse 40% 50% at 78% 45%,rgba(160,100,55,.22),transparent 70%);z-index:0}
+canvas{position:fixed;right:0;top:0;width:55vw;height:100vh;z-index:1;pointer-events:none}
+header,footer{position:fixed;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,9vw,150px)}
+header{top:env(safe-area-inset-top,0px);height:84px}
+footer{bottom:env(safe-area-inset-bottom,0px);height:84px;font-size:11px;color:var(--mute)}
+.logo{font:600 19px Poppins;letter-spacing:.3px;color:var(--cream);text-decoration:none}
+.logo i{font:italic 500 25px "Playfair Display",serif;color:var(--gold);margin:0 1px}
+.hr{display:flex;gap:28px;align-items:center;font-size:10.5px;letter-spacing:1.6px}
+.hr a{color:var(--cream);text-decoration:none;text-transform:uppercase}
+.burger{width:30px;height:14px;position:relative;background:none;border:0;cursor:pointer;padding:0}
+.burger::before,.burger::after{content:"";position:absolute;left:0;height:1.5px;background:var(--cream);transition:.4s}
+.burger::before{top:2px;width:100%}.burger::after{bottom:2px;width:65%;right:0;left:auto}
+.burger:hover::after{width:100%}
+.menu-open .burger::before{transform:translateY(4px) rotate(30deg)}
+.menu-open .burger::after{width:100%;transform:translateY(-4px) rotate(-30deg)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+nav#menu{position:fixed;inset:0;z-index:15;background:rgba(11,6,5,.96);display:flex;flex-direction:column;justify-content:center;padding:0 clamp(24px,9vw,150px);clip-path:circle(0 at 92% 40px);transition:clip-path .9s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.menu-open nav#menu{clip-path:circle(150% at 92% 40px);visibility:visible}
+nav#menu a{font:italic 500 clamp(30px,6vw,56px)/1.35 "Playfair Display",serif;color:var(--cream);text-decoration:none;width:fit-content;transition:.3s}
+nav#menu a:hover{color:var(--gold);padding-left:18px}
+.arrows button{background:none;border:0;color:var(--cream);cursor:pointer;font-size:14px;padding:8px}
+.dots{display:flex;gap:10px;align-items:center}
+.dots button{width:5px;height:5px;border-radius:50%;border:0;background:#5b4538;padding:0;cursor:pointer;transition:.4s}
+.dots button.on{background:var(--cream);width:22px;border-radius:4px}
+.left{display:flex;gap:16px;align-items:center}
+.right{display:flex;gap:22px;align-items:center}
+.right a{color:var(--cream);text-decoration:none;transition:.3s}.right a:hover{color:var(--gold)}
+section{min-height:100vh;display:flex;align-items:center;padding:110px clamp(20px,9vw,150px);position:relative;z-index:5;scroll-snap-align:start}
+.box{width:min(520px,100%)}
+.count{font:600 22px Poppins;margin-bottom:10px}.count small{font-size:9px;color:var(--mute);font-weight:400;margin-left:4px}
+h1,h2{margin:0 0 16px;font:italic 500 clamp(34px,5vw,60px)/1.12 "Playfair Display",serif}
+h1 span{display:block;font:300 13px Poppins;font-style:normal;letter-spacing:.5px;color:var(--gold);margin-top:14px}
+p{margin:0 0 14px;color:var(--mute);font-size:13px;max-width:62ch}
+.btn{display:inline-block;margin-top:14px;padding:12px 30px;border:1px solid var(--gold);color:var(--cream);text-decoration:none;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;position:relative;overflow:hidden;transition:color .4s;z-index:0}
+.btn::before{content:"";position:absolute;inset:0;background:var(--gold);transform:translateY(101%);transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:-1}
+.btn:hover{color:#1a0f0b}.btn:hover::before{transform:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.chips b{font-weight:400;font-size:11.5px;padding:5px 13px;border:1px solid var(--line);border-radius:30px;color:var(--cream);background:rgba(26,15,11,.6);transition:.3s}
+.chips b:hover{border-color:var(--gold);transform:translateY(-3px)}
+.grp{font-size:11px;color:var(--gold);margin:0 0 8px;letter-spacing:1px}
+.proj{padding:16px 0;border-top:1px solid var(--line);transition:.4s}
+.proj:last-child{border-bottom:1px solid var(--line)}
+.proj:hover{padding-left:14px;border-top-color:var(--gold)}
+.proj h3{margin:0;font:500 15px Poppins;color:var(--cream);display:flex;justify-content:space-between;gap:12px}
+.proj h3 a{font-size:11px;color:var(--gold);text-decoration:none;white-space:nowrap}
+.proj em{display:block;font-style:normal;font-size:11px;color:var(--gold);margin:2px 0 6px}
+.proj p{margin:0;font-size:12px}
+.tl{border-left:1px solid var(--line);padding-left:22px;position:relative}
+.tl::before{content:"";position:absolute;left:-5px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px var(--gold)}
+.tl h3{margin:0;font:500 16px Poppins}.tl small{color:var(--gold);display:block;margin-bottom:10px}
+.edu{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.edu strong{font-weight:500;color:var(--cream);display:block}
+.contact .box{width:min(760px,100%)}
+.contact a.m{display:block;width:fit-content;font:italic 500 clamp(32px,5.4vw,70px)/1.1 "Playfair Display",serif;color:var(--cream);text-decoration:none;transition:color .4s,text-shadow .4s}
+.contact a.m span{display:block}
+.contact a.m span:last-child{color:var(--gold)}
+.contact a.m::after{content:"";display:block;height:1px;margin-top:20px;background:linear-gradient(90deg,var(--gold),transparent)}
+.contact a.m:hover{text-shadow:0 0 40px rgba(200,147,92,.55)}
+.links{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}.links a{padding:12px 30px;border:1px solid var(--line);border-radius:40px;color:var(--cream);text-decoration:none;font-size:13px;transition:.4s}.links a:hover{background:var(--gold);color:#1a0f0b;border-color:var(--gold);transform:translateY(-3px)}
+.proj,.proj:hover{padding:0}
+.proj button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;padding:18px 0;color:var(--cream);font:500 15px Poppins;text-align:left;cursor:pointer;transition:color .3s}
+.proj button:hover{color:var(--gold)}
+.proj button i{width:9px;height:9px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg) translate(-2px,-2px);transition:transform .5s;flex:none}
+.proj.open button i{transform:rotate(225deg) translate(-2px,-2px)}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.7,0,.2,1)}
+.proj.open .more{grid-template-rows:1fr}
+.more>div{overflow:hidden}
+.more ul{margin:6px 0 14px;padding-left:18px;color:var(--mute);font-size:12.5px}
+.more li{margin-bottom:6px}
+.more a{display:inline-block;margin:2px 0 20px;color:var(--gold);font-size:12px;text-decoration:none;border-bottom:1px solid var(--gold)}
+.study{margin-top:34px;padding:26px 28px;border:1px solid var(--line);border-radius:4px;background:linear-gradient(135deg,rgba(200,147,92,.16),rgba(26,15,11,.7));backdrop-filter:blur(6px)}
+.study small{color:var(--gold);letter-spacing:1px;font-size:11px}
+.study .yr{font:italic 500 clamp(28px,4vw,44px)/1.2 "Playfair Display",serif;margin:6px 0 10px}
+.study strong{display:block;font-weight:500;color:var(--cream);font-size:14px}
+.study p{margin:4px 0 0}
+/* bigger type + polish */
+body{font-size:17px}
+section{padding-top:120px;padding-bottom:120px}
+.box{width:min(660px,100%)}
+h1{font-size:clamp(46px,7.2vw,96px);line-height:1.05;margin-bottom:22px}
+h1 span{font-size:17px;margin-top:22px}
+h2{font-size:clamp(42px,6vw,78px);margin-bottom:28px}
+h2::after{content:"";display:block;width:0;height:1px;margin-top:20px;background:linear-gradient(90deg,var(--gold),transparent);transition:width 1.4s .5s cubic-bezier(.2,.7,.2,1)}
+section.in h2::after{width:150px}
+p{font-size:17px;line-height:1.85;max-width:56ch;margin-bottom:18px}
+.grp{font-size:13px;margin-bottom:10px}
+.chips{margin-bottom:26px}
+.chips b{font-size:14.5px;padding:8px 18px;background:linear-gradient(145deg,rgba(60,34,22,.75),rgba(20,11,8,.75));box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.chips b:hover{box-shadow:0 8px 28px rgba(200,147,92,.28)}
+.proj,.proj:hover{padding:0 26px}
+.proj{border:1px solid var(--line);border-radius:6px;margin-bottom:14px;background:rgba(26,15,11,.55);transition:border-color .4s,box-shadow .4s}
+.proj:hover,.proj.open{border-color:var(--gold);box-shadow:0 10px 40px rgba(200,147,92,.14)}
+.proj button{font-size:19px;padding:24px 0}
+.proj em{font-size:13px;margin-bottom:10px}
+.more ul{font-size:15.5px;line-height:1.7}
+.more a{font-size:14px}
+.tl{padding:6px 0 6px 34px}
+.tl h3{font-size:24px}
+.tl small{font-size:14px;margin:6px 0 14px}
+.degree{position:relative;padding:38px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:linear-gradient(145deg,rgba(42,23,16,.75),rgba(14,8,6,.6));box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 0 70px rgba(200,147,92,.06)}
+.degree::after{content:"2027";position:absolute;right:-8px;bottom:-30px;font:italic 500 130px/1 "Playfair Display",serif;color:transparent;-webkit-text-stroke:1px rgba(200,147,92,.24);pointer-events:none}
+.yrs{display:flex;align-items:center;gap:16px;font:italic 500 28px "Playfair Display",serif;color:var(--gold);margin-bottom:26px}
+.bar{flex:1;height:2px;background:rgba(200,147,92,.2);position:relative}
+.bar b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--gold);box-shadow:0 0 14px var(--gold);transition:width 2.2s .6s cubic-bezier(.2,.7,.2,1)}
+section.in .bar b{width:87%}
+.degree h3{margin:0 0 10px;font:italic 500 clamp(28px,3.6vw,42px)/1.2 "Playfair Display",serif}
+.degree p{margin:0;position:relative;z-index:1}
+.contact .box{position:relative;isolation:isolate;overflow:hidden;padding:clamp(30px,5vw,68px);border:1px solid var(--line);border-radius:6px;background:linear-gradient(145deg,rgba(42,23,16,.78),rgba(11,6,5,.6));backdrop-filter:blur(10px);box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 0 80px rgba(200,147,92,.08)}
+.contact .box::before{content:"";position:absolute;z-index:-1;width:360px;height:360px;right:-140px;top:-140px;background:radial-gradient(circle,rgba(200,147,92,.3),transparent 70%);pointer-events:none}
+.links a{font-size:15px;padding:14px 34px}
+.links a:first-child{background:var(--gold);border-color:var(--gold);color:#1a0f0b;font-weight:500}
+.contact .box{padding:0;border:0;background:none;box-shadow:none;backdrop-filter:none;overflow:visible;width:min(820px,100%)}
+.ct{width:100%;border-collapse:collapse;border:1px solid var(--line);background:linear-gradient(145deg,rgba(42,23,16,.78),rgba(11,6,5,.6));box-shadow:0 30px 80px rgba(0,0,0,.5);backdrop-filter:blur(10px)}
+.ct tr+tr{border-top:1px solid var(--line)}
+.ct th{width:30%;padding:26px 28px;text-align:left;vertical-align:middle;font:400 13px ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;text-transform:uppercase;color:var(--mute);background:rgba(200,147,92,.08);border-right:1px solid var(--line)}
+.ct td{padding:26px 30px;font-size:clamp(16px,2.2vw,22px);color:var(--cream);overflow-wrap:anywhere}
+.ct td a{color:var(--cream);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:6px;transition:color .3s}
+.ct td a:hover{color:var(--gold)}
+.ct tr{transition:background .4s}.ct tr:hover td{background:rgba(200,147,92,.06)}
+/* entrance */
+.box>*{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),filter 1s}
+section.in .box>*{opacity:1;transform:none;filter:none}
+section.in .box>*:nth-child(2){transition-delay:.12s}section.in .box>*:nth-child(3){transition-delay:.24s}
+section.in .box>*:nth-child(4){transition-delay:.36s}section.in .box>*:nth-child(5){transition-delay:.48s}
+section.in .box>*:nth-child(6){transition-delay:.6s}
+@media(max-width:820px){canvas{width:100vw;opacity:.35}.hr a{display:none}.right span{display:none}footer{font-size:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.box>*{transition:none;opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+<canvas id="orb" aria-hidden="true"></canvas>
+
+
+<section id="home"><div class="box">
+  
+  <h1>Gulamrasul Momin<span>AI/ML Developer · Ahmedabad, India</span></h1>
+  <p>I design, build and deploy intelligent applications with machine learning, LLMs and modern AI frameworks, and turn models into products people can use.</p>
+  
+</div></section>
+
+<section id="about"><div class="box">
+  
+  <h2>About</h2>
+  <p>I am an AI/ML Intern at Fahm Technologies, building applications powered by machine learning, Large Language Models and modern AI frameworks.</p>
+  <p>My work covers the full ML workflow: data preparation and training with Python, TensorFlow/Keras and Scikit-learn, then LLM apps using RAG, ChromaDB, HuggingFace embeddings and Mistral.</p>
+  <p>I also build full-stack products with Django, Flask, React, Next.js and the MERN stack, so an idea can go from data and model to a working interface. My goal is production-ready AI that solves real business problems.</p>
+</div></section>
+
+<section id="skills"><div class="box">
+  
+  <h2>Skills</h2>
+  <div class="grp">Programming</div><div class="chips"><b>Python</b><b>SQL</b><b>JavaScript</b></div>
+  <div class="grp">Data science &amp; ML</div><div class="chips"><b>Pandas</b><b>NumPy</b><b>Scikit-learn</b><b>TensorFlow</b><b>EDA</b><b>Feature Engineering</b></div>
+  <div class="grp">AI</div><div class="chips"><b>NLP</b><b>RAG</b><b>Generative AI</b><b>Agentic AI</b><b>AI Agents</b></div>
+  <div class="grp">Databases</div><div class="chips"><b>MongoDB</b><b>PostgreSQL</b><b>MySQL</b><b>ChromaDB</b></div>
+  <div class="grp">Web &amp; tools</div><div class="chips"><b>Flask</b><b>Django</b><b>FastAPI</b><b>Streamlit</b><b>MERN</b><b>Next.js</b><b>Web Scraping</b><b>REST APIs</b><b>Git</b><b>GitHub</b><b>Google Colab</b></div>
+</div></section>
+
+<section id="experience"><div class="box">
+  <h2>Experience</h2>
+  <div class="tl"><h3>AI/ML Intern</h3><small>Fahm Technologies Private Limited · Dec 2026 – Present · Ahmedabad, on-site</small>
+  <p>Working with the development team on machine learning and AI projects and agents, including web applications and portals, across frontend and backend.</p></div>
+  
+</div></section>
+
+<section id="education"><div class="box">
+  <h2>Education</h2>
+  <div class="degree"><div class="yrs"><span>2023</span><div class="bar"><b></b></div><span>2027</span></div>
+  <h3>B.E. in Computer Science &amp; Engineering</h3><p>LJ Institute of Engineering and Technology, Sarkhej, Ahmedabad</p></div>
+</div></section>
+
+<section id="projects"><div class="box" style="width:min(620px,100%)">
+  <h2>Projects</h2>
+  <div class="proj"><button aria-expanded="false"><span>AI document assistant: Role Based Chatbot</span><i></i></button><div class="more"><div>
+    <em>LangChain · Streamlit · ChromaDB · HuggingFace Embeddings · ChatMistralAI</em>
+    <ul><li>Built an internal, secure chatbot using RAG to give role-specific answers from departmental documents.</li><li>Implemented role-based access control at the vector-search level so users only retrieve permitted documents; C-level users get full access.</li><li>Indexed departmental Markdown and CSV files with metadata (role, category) into ChromaDB using HuggingFace embeddings for high-quality retrieval.</li><li>Integrated ChatMistralAI as the LLM to write context-aware answers from the retrieved passages.</li></ul>
+    <a href="https://github.com/GulamRasulMomin/Role_based_chatbot" target="_blank" rel="noopener">View on GitHub</a></div></div></div>
+  <div class="proj"><button aria-expanded="false"><span>Hybrid Log Classification System</span><i></i></button><div class="more"><div>
+    <em>Sentence Transformers · Scikit-learn · NLP · Regex · LLM · FastAPI</em>
+    <ul><li>Built a hybrid log classifier combining Regex, Sentence Transformer embeddings with Logistic Regression, and LLM inference, to handle logs from simple and predictable to complex and poorly labeled.</li><li>Designed a tiered pipeline that picks the most efficient method: Regex for rule-based patterns, embeddings plus Logistic Regression when enough labeled data exists, and an LLM fallback for low-data, high-complexity cases.</li><li>Deployed it as a FastAPI service that accepts a CSV upload, classifies in batch, and returns a labeled file with a target label column.</li></ul>
+    <a href="https://github.com/GulamRasulMomin/Log_Classification_System" target="_blank" rel="noopener">View on GitHub</a></div></div></div>
+  <div class="proj"><button aria-expanded="false"><span>AI Powered Company Research &amp; Recommendation Agent</span><i></i></button><div class="more"><div>
+    <em>LangGraph · LangChain · Tavily Search API · LLM · Streamlit</em>
+    <ul><li>Built a research agent that takes a company name and produces a structured intelligence report: company overview, business information, challenges, AI opportunities and a personalized CEO pitch.</li><li>Integrated Tavily web search with a Groq-hosted LLM to collect public information and turn unstructured results into structured business insights.</li><li>Designed company-specific recommendations across sales, customer engagement, automation, operations, analytics and document processing, with reasoning based on the researched challenges.</li></ul>
+    <a href="https://github.com/GulamRasulMomin/AI_Powered_Company_Research_Recommendation" target="_blank" rel="noopener">View on GitHub</a></div></div></div>
+</div></section>
+
+<section id="contact" class="contact"><div class="box">
+  
+  
+  
+  <table class="ct"><tbody>
+    <tr><th>Email</th><td><a href="mailto:momingulamrasul92@gmail.com">momingulamrasul92@gmail.com</a></td></tr>
+    <tr><th>GitHub</th><td><a href="https://github.com/GulamRasulMomin" target="_blank" rel="noopener">GulamRasulMomin</a></td></tr>
+    <tr><th>LinkedIn</th><td><a href="https://www.linkedin.com/in/gulamrasul-momin-94214b326/" target="_blank" rel="noopener">gulamrasul-momin-94214b326</a></td></tr>
+    <tr><th>Location</th><td>Ahmedabad, Gujarat, India</td></tr>
+  </tbody></table>
+  
+</div></section>
+
+
+
+<script>
+const secs=[...document.querySelectorAll('section')];let pulse=0;
+
+
+
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');pulse=1}}),{threshold:.5});
+secs.forEach(s=>io.observe(s));
+
+
+
+document.querySelectorAll('.proj').forEach(p=>{const b=p.querySelector('button');b.onclick=()=>{const o=!p.classList.contains('open');document.querySelectorAll('.proj').forEach(x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});if(o){p.classList.add('open');b.setAttribute('aria-expanded','true')}}});
+/* orb */
+const cv=document.getElementById('orb'),c=cv.getContext('2d');let W,H,D;
+function rs(){D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;c.setTransform(D,0,0,D,0,0)}rs();addEventListener('resize',rs);
+const N=110,P=[];for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),t=i*2.399963;P.push([Math.cos(t)*r,y,Math.sin(t)*r])}
+const Q=[];for(let i=0;i<9;i++)Q.push({a:Math.random()*6.28,r:.9+Math.random()*.7,y:(Math.random()-.5)*1.6,s:.12+Math.random()*.2,z:10+Math.random()*16,rot:Math.random()*6});
+let mx=0,my=0,tx=0,ty=0;addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let T=0;
+function frame(){T+=still?0:.006;mx+=(tx-mx)*.04;my+=(ty-my)*.04;pulse*=.96;
+c.clearRect(0,0,W,H);const cx=W*(innerWidth>820?.5:.5),cy=H*.5,R=Math.min(W,H)*(.27+pulse*.025),ay=T+mx*1.2,ax=.35+my*.8;
+const g=c.createRadialGradient(cx,cy,0,cx,cy,R*1.7);g.addColorStop(0,'rgba(200,147,92,.22)');g.addColorStop(1,'rgba(200,147,92,0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+const pr=P.map(p=>{let x=p[0]*Math.cos(ay)+p[2]*Math.sin(ay),z=-p[0]*Math.sin(ay)+p[2]*Math.cos(ay),y=p[1]*Math.cos(ax)-z*Math.sin(ax);z=p[1]*Math.sin(ax)+z*Math.cos(ax);return[cx+x*R,cy+y*R,z]});
+c.lineWidth=.6;for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const dx=pr[i][0]-pr[j][0],dy=pr[i][1]-pr[j][1],d=dx*dx+dy*dy;if(d<R*R*.1){c.strokeStyle='rgba(200,147,92,'+(.34*(1-d/(R*R*.1))*(.4+(pr[i][2]+1)/2*.6))+')';c.beginPath();c.moveTo(pr[i][0],pr[i][1]);c.lineTo(pr[j][0],pr[j][1]);c.stroke()}}
+pr.forEach(p=>{const a=.25+(p[2]+1)/2*.75;c.fillStyle='rgba(240,226,208,'+a+')';c.beginPath();c.arc(p[0],p[1],1+a*1.6,0,6.3);c.fill()});
+Q.forEach(q=>{q.a+=q.s*.01*(still?0:1);q.rot+=.004*(still?0:1);const x=cx+Math.cos(q.a)*q.r*R*1.25+mx*40*(q.z/16),y=cy+q.y*R+Math.sin(T*2+q.z)*10+my*30*(q.z/16),s=q.z;c.save();c.translate(x,y);c.rotate(q.rot);const gg=c.createLinearGradient(-s/2,-s/2,s/2,s/2);gg.addColorStop(0,'#c8935c');gg.addColorStop(1,'#5a3322');c.fillStyle=gg;c.globalAlpha=.85;c.shadowColor='rgba(200,147,92,.5)';c.shadowBlur=14;c.beginPath();c.roundRect(-s/2,-s/2,s,s,3);c.fill();c.restore()});
+requestAnimationFrame(frame)}frame();
+</script>
+</body>
+</html>
